@@ -1,0 +1,33 @@
+<aura:component controller="CustomerController">
+    <aura:attribute name="term" type="String" default="" />
+    <aura:attribute name="region" type="String" default="" />
+    <aura:attribute name="status" type="String" default="" />
+    <aura:attribute name="rows" type="Object[]" default="[]" />
+    <aura:attribute name="busy" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:attribute name="newName" type="String" default="" />
+    <aura:attribute name="newRegion" type="String" default="" />
+
+    <h2>Customers</h2>
+    <div class="crm-form-row">
+        <ui:inputText label="Name contains" value="{!v.term}" class="field" />
+        <ui:inputText label="Region" value="{!v.region}" class="field" />
+        <ui:inputSelect label="Status" class="field" value="{!v.status}">
+            <ui:inputSelectOption text="" label="Any" />
+            <ui:inputSelectOption text="Prospect" label="Prospect" />
+            <ui:inputSelectOption text="Active" label="Active" />
+            <ui:inputSelectOption text="At Risk" label="At Risk" />
+            <ui:inputSelectOption text="Churned" label="Churned" />
+        </ui:inputSelect>
+        <ui:button label="Search" press="{!c.search}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <p>{!v.message}</p>
+    <c:DataTable columns="Name,Region,Status,Health" rows="{!v.rows}" linkField="Id" linkView="customerDetail" />
+
+    <h3>Add customer</h3>
+    <div class="crm-form-row">
+        <ui:inputText label="Name" value="{!v.newName}" class="field" />
+        <ui:inputText label="Region" value="{!v.newRegion}" class="field" />
+        <ui:button label="Save customer" press="{!c.create}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+</aura:component>

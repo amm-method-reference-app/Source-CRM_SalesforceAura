@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Quote</label>
+    <pluralLabel>Quotes</pluralLabel>
+    <nameField>
+        <label>Quote Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>Q-{00000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <fields>
+        <fullName>Account__c</fullName>
+        <label>Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipName>Quotes</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Opportunity__c</fullName>
+        <label>Opportunity</label>
+        <referenceTo>Opportunity</referenceTo>
+        <relationshipName>Quotes</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Draft</fullName><default>true</default></value>
+                <value><fullName>Pending Approval</fullName><default>false</default></value>
+                <value><fullName>Approved</fullName><default>false</default></value>
+                <value><fullName>Rejected</fullName><default>false</default></value>
+                <value><fullName>Accepted</fullName><default>false</default></value>
+                <value><fullName>Expired</fullName><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Discount_Pct__c</fullName>
+        <label>Discount %</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Subtotal__c</fullName>
+        <label>Subtotal</label>
+        <precision>16</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total__c</fullName>
+        <label>Total</label>
+        <precision>16</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Valid_Until__c</fullName>
+        <label>Valid Until</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Approval_Comments__c</fullName>
+        <label>Approval Comments</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+</CustomObject>

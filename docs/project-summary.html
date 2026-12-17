@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Source-CRM_SalesforceAura2015 - Project summary</title>
+<style>
+  body { margin: 0; background: #eceef1; font-family: Arial, Helvetica, sans-serif; color: #222; }
+  header { background: #1b4f8a; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+  main { max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+  section { background: #fff; border-radius: 4px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  h2 { font-size: 17px; margin: 0 0 10px; color: #1b4f8a; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e6ea; vertical-align: top; }
+  th { background: #f4f6f8; }
+  .cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .card { flex: 1 1 150px; background: #f4f8fc; border-left: 4px solid #1b4f8a; padding: 10px 12px; }
+  .card .v { font-size: 20px; font-weight: bold; }
+  .card .l { font-size: 12px; color: #555; }
+  .note { font-size: 12px; color: #555; margin-top: 8px; }
+  .nr { font-weight: bold; color: #a33; }
+  code { background: #f1f3f5; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+  ul { margin: 6px 0 0 18px; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Source-CRM_SalesforceAura2015</h1>
+  <p>Synthetic CRM / Sales / Customer Management on Salesforce Aura / Lightning, Apex, era 2005-2015. <span class="nr">Source-complete, not run.</span></p>
+</header>
+<main>
+
+<section>
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="v">1,207</div><div class="l">Application code lines (Apex + Aura JS/CSS)</div></div>
+    <div class="card"><div class="v">78</div><div class="l">Test code lines (1 test class, 6 methods)</div></div>
+    <div class="card"><div class="v">254</div><div class="l">Aura markup code lines (reported separately)</div></div>
+    <div class="card"><div class="v">43</div><div class="l">Object metadata code lines (reported separately)</div></div>
+    <div class="card"><div class="v"><span class="nr">Not run</span></div><div class="l">Apex compile, tests, seed, UI</div></div>
+  </div>
+  <p class="note">Measured by <code>scripts/count-loc.ps1</code> on 2026-12-16 UTC after the last source edit. Default target was 8,500-11,500 lines; this project is about 13% of that target and the gap is not padded.</p>
+</section>
+
+<section>
+  <h2>Technology stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Version / notes</th></tr>
+    <tr><td>Client UI</td><td>Aura (Lightning Components framework)</td><td>Introduced for Force.com in 2015 per Wikipedia; API 34.0 (Summer '15 / Winter '16 era). Vendor docs unreachable (403).</td></tr>
+    <tr><td>Business logic</td><td>Apex</td><td>sourceApiVersion 34.0; classes, triggers, batch jobs.</td></tr>
+    <tr><td>Data</td><td>Salesforce custom and standard objects</td><td>Account, Contact, Opportunity, Case plus 6 custom objects.</td></tr>
+    <tr><td>Project format</td><td>Salesforce DX / metadata XML</td><td><code>sfdx-project.json</code>, <code>-meta.xml</code> per source file.</td></tr>
+    <tr><td>Tooling</td><td>Salesforce CLI (<code>sf</code>)</td><td>Not installed on the build machine; Node v24.15.0 and Java 17 present.</td></tr>
+  </table>
+  <p class="note">Web search was unavailable during research (proxy rejected the tool), so version facts rest on direct fetches. Nothing was verified against a running org.</p>
+</section>
+
+<section>
+  <h2>Source size and largest files</h2>
+  <table>
+    <tr><th>Category</th><th>Files</th><th>Physical lines</th><th>Code lines</th></tr>
+    <tr><td>Application (Apex + Aura JS/CSS)</td><td>37</td><td>1,385</td><td>1,207</td></tr>
+    <tr><td>Tests</td><td>1</td><td>90</td><td>78</td></tr>
+    <tr><td>Markup (Aura .cmp/.app/.evt)</td><td>13</td><td>273</td><td>254</td></tr>
+    <tr><td>Design / metadata (object XML)</td><td>1</td><td>43</td><td>43</td></tr>
+  </table>
+  <p class="note">Per-file figures are reproduced by running <code>scripts/count-loc.ps1</code>. Physical lines and code lines are counted per file; code lines exclude blank lines and comment-only lines. Largest files: <code>QuoteService.cls</code>, <code>CustomerService.cls</code>, <code>seed.apex</code> (not counted in the code total as script).</p>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <p>Aura components &rarr; thin <code>*Controller</code> classes (<code>@AuraEnabled</code>) &rarr; service classes (business rules, <code>SecurityService</code> and <code>AuditService</code>) &rarr; SOQL/DML on custom and standard objects, with triggers and batch jobs.</p>
+  <table>
+    <tr><th>Area</th><th>Responsibility</th><th>Key files</th></tr>
+    <tr><td>Shell and screens</td><td>Navigation, notices, customers, quotes, pipeline, reports, approvals, admin</td><td><code>aura/CRMShell</code>, <code>aura/*</code></td></tr>
+    <tr><td>Shared UI</td><td>Reusable table and navigate/notify events</td><td><code>aura/DataTable</code>, <code>aura/Navigate</code>, <code>aura/Notify</code></td></tr>
+    <tr><td>Controllers</td><td>Thin server entry points, safe error mapping</td><td><code>classes/*Controller.cls</code></td></tr>
+    <tr><td>Business services</td><td>Customers, quotes and discount rules, opportunity stages, reports</td><td><code>classes/*Service.cls</code></td></tr>
+    <tr><td>Security and audit</td><td>Authorization checks, audit entries</td><td><code>SecurityService.cls</code>, <code>AuditService.cls</code></td></tr>
+    <tr><td>Batch and triggers</td><td>Stale opportunities, quote expiry, quote totals, account defaults</td><td><code>*Batch.cls</code>, <code>triggers/</code></td></tr>
+    <tr><td>Data</td><td>Custom objects, fields, permission sets, seed and reset</td><td><code>objects/</code>, <code>permissionsets/</code>, <code>scripts/</code></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Implemented surface and limitations</h2>
+  <ul>
+    <li>Customers: bounded search, detail, create/update with duplicate check, health score.</li>
+    <li>Quotes: create, add lines from catalog price, discount with approval threshold, manager approve/reject, acceptance, expiry batch.</li>
+    <li>Pipeline: stage rules (one step forward or to closed; closed cannot reopen), summary by stage.</li>
+    <li>Reports: top accounts, pipeline CSV with RFC-4180 escaping.</li>
+    <li>Admin: settings, audit search, stale-opportunity and quote-expiry jobs.</li>
+    <li>Not built: banking, documents, tasks and diaries, payment plans, reinsurance, multi-currency, email, scheduled <code>CRMScheduler</code>, <code>HealthScoreBatch</code>, lead and case services.</li>
+    <li>Security: Salesforce identity and a manager permission set; no application password storage (recorded as a deviation). Direct org write access bypasses every check.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Verification status</h2>
+  <table>
+    <tr><th>Check</th><th>State</th><th>Result</th></tr>
+    <tr><td>Aura JavaScript parse (<code>node --check</code>)</td><td>Statically checked</td><td>17 files, 0 failures. Parse only.</td></tr>
+    <tr><td>Aura server calls vs <code>@AuraEnabled</code> methods</td><td>Statically checked</td><td>Grep-based; four flagged names confirmed as <code>@AuraEnabled</code> (false positive).</td></tr>
+    <tr><td>Apex compile</td><td><b>Not run</b></td><td>No org, no <code>sf</code> CLI.</td></tr>
+    <tr><td>Apex tests (6 methods)</td><td><b>Not run</b></td><td>No org.</td></tr>
+    <tr><td>Seed and record counts</td><td><b>Not run</b></td><td>Targets only: 100 accounts, 150 opportunities, 10 territory rules; no counts measured.</td></tr>
+    <tr><td>Desktop / UI acceptance</td><td><b>Not run</b></td><td>No browser or org session.</td></tr>
+    <tr><td>Persistence, rollback, concurrency</td><td><b>Not tested</b></td><td>Not executed.</td></tr>
+  </table>
+  <p class="note">Related documents: <a href="../README.md">README</a>, <a href="STATUS.md">status</a>, <a href="BRING-UP.md">bring-up guide</a>, <a href="DESIGN-CONTRACT.md">design contract</a>, <a href="token-usage-and-time.html">token usage and time</a>.</p>
+</section>
+
+</main>
+</body>
+</html>

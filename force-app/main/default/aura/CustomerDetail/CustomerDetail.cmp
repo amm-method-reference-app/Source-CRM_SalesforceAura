@@ -1,0 +1,27 @@
+<aura:component controller="CustomerController">
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="detail" type="Object" />
+    <aura:attribute name="busy" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="change" value="{!v.recordId}" action="{!c.doInit}" />
+
+    <aura:if isTrue="{!empty(v.detail)}">
+        <p>Loading customer...</p>
+    </aura:if>
+    <aura:if isTrue="{!not(empty(v.detail))}">
+        <h2>{!v.detail.account.Name}</h2>
+        <p>Region: {!v.detail.account.Region__c} | Status: {!v.detail.account.Customer_Status__c} | Health: {!v.detail.account.Health_Score__c}</p>
+        <ui:button label="Recalculate health" press="{!c.recalc}" disabled="{!v.busy}" class="crm-btn" />
+        <p>{!v.message}</p>
+
+        <h3>Contacts</h3>
+        <c:DataTable columns="Name,Email,Title" rows="{!v.detail.contacts}" />
+        <h3>Opportunities</h3>
+        <c:DataTable columns="Name,Stage,Amount,CloseDate" rows="{!v.detail.opps}" />
+        <h3>Cases</h3>
+        <c:DataTable columns="Subject,Status,Priority" rows="{!v.detail.cases}" />
+        <h3>Activity</h3>
+        <c:DataTable columns="Type,Subject,Date" rows="{!v.detail.activities}" />
+    </aura:if>
+</aura:component>

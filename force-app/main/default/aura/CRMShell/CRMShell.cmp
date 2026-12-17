@@ -1,0 +1,42 @@
+<aura:component access="GLOBAL" controller="AdminController">
+    <aura:attribute name="view" type="String" default="dashboard" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="isManager" type="Boolean" default="false" />
+    <aura:attribute name="userName" type="String" default="" />
+    <aura:attribute name="notice" type="String" default="" />
+    <aura:attribute name="noticeType" type="String" default="info" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler event="c:Navigate" action="{!c.onNavigate}" />
+    <aura:handler event="c:Notify" action="{!c.onNotify}" />
+
+    <div class="crm-shell">
+        <header class="crm-header">
+            <span class="crm-title">CRM Demo (synthetic data)</span>
+            <span class="crm-user">{!v.userName}</span>
+        </header>
+        <nav class="crm-nav" aria-label="Main">
+            <button class="crm-nav-btn" data-view="dashboard" onclick="{!c.go}">Dashboard</button>
+            <button class="crm-nav-btn" data-view="customers" onclick="{!c.go}">Customers</button>
+            <button class="crm-nav-btn" data-view="quotes" onclick="{!c.go}">Quotes</button>
+            <button class="crm-nav-btn" data-view="pipeline" onclick="{!c.go}">Pipeline</button>
+            <button class="crm-nav-btn" data-view="reports" onclick="{!c.go}">Reports</button>
+            <aura:if isTrue="{!v.isManager}">
+                <button class="crm-nav-btn" data-view="approvals" onclick="{!c.go}">Approvals</button>
+                <button class="crm-nav-btn" data-view="admin" onclick="{!c.go}">Admin</button>
+            </aura:if>
+        </nav>
+        <aura:if isTrue="{!not(empty(v.notice))}">
+            <div class="{!'crm-notice crm-notice-' + v.noticeType}" role="status">{!v.notice}</div>
+        </aura:if>
+        <main class="crm-main">
+            <aura:if isTrue="{!v.view == 'dashboard'}"><c:Dashboard /></aura:if>
+            <aura:if isTrue="{!v.view == 'customers'}"><c:CustomerSearch /></aura:if>
+            <aura:if isTrue="{!v.view == 'customerDetail'}"><c:CustomerDetail recordId="{!v.recordId}" /></aura:if>
+            <aura:if isTrue="{!v.view == 'quotes'}"><c:QuoteBuilder /></aura:if>
+            <aura:if isTrue="{!v.view == 'pipeline'}"><c:PipelineBoard /></aura:if>
+            <aura:if isTrue="{!v.view == 'reports'}"><c:ReportView /></aura:if>
+            <aura:if isTrue="{!v.view == 'approvals'}"><c:QuoteApproval /></aura:if>
+            <aura:if isTrue="{!v.view == 'admin'}"><c:AdminConsole /></aura:if>
+        </main>
+    </div>
+</aura:component>

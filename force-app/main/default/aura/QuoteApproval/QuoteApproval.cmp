@@ -1,0 +1,16 @@
+<aura:component controller="QuoteController">
+    <aura:attribute name="quoteId" type="String" default="" />
+    <aura:attribute name="comments" type="String" default="" />
+    <aura:attribute name="busy" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="" />
+
+    <h2>Quote approvals</h2>
+    <p>Only quotes in Pending Approval can be decided. Discounts above the threshold require this step.</p>
+    <div class="crm-form-row">
+        <ui:inputText label="Quote Id" value="{!v.quoteId}" class="field" />
+        <ui:inputText label="Comments (max 2000)" value="{!v.comments}" class="field" />
+        <ui:button label="Approve" press="{!c.approve}" disabled="{!v.busy}" class="crm-btn" />
+        <ui:button label="Reject" press="{!c.reject}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <p>{!v.message}</p>
+</aura:component>

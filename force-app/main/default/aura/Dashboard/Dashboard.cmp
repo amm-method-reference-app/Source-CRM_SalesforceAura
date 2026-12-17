@@ -1,0 +1,13 @@
+<aura:component controller="DashboardController">
+    <aura:attribute name="stages" type="Object[]" default="[]" />
+    <aura:attribute name="quotes" type="Object[]" default="[]" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <h2>Dashboard</h2>
+    <p>{!v.message}</p>
+    <h3>Pipeline by stage</h3>
+    <c:DataTable columns="Stage,Count,Amount" rows="{!v.stages}" />
+    <h3>Recent quotes</h3>
+    <c:DataTable columns="Name,Status,Total" rows="{!v.quotes}" />
+</aura:component>

@@ -1,0 +1,4 @@
+<aura:event type="APPLICATION" description="Navigate the shell to a view, optionally with a record id">
+    <aura:attribute name="target" type="String" />
+    <aura:attribute name="recordId" type="String" />
+</aura:event>

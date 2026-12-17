@@ -1,0 +1,30 @@
+<aura:component controller="QuoteController">
+    <aura:attribute name="oppId" type="String" default="" />
+    <aura:attribute name="quoteId" type="String" default="" />
+    <aura:attribute name="productId" type="String" default="" />
+    <aura:attribute name="qty" type="String" default="1" />
+    <aura:attribute name="discount" type="String" default="0" />
+    <aura:attribute name="quotes" type="Object[]" default="[]" />
+    <aura:attribute name="busy" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <h2>Quotes</h2>
+    <div class="crm-form-row">
+        <ui:inputText label="Opportunity Id" value="{!v.oppId}" class="field" />
+        <ui:button label="Create quote" press="{!c.create}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <div class="crm-form-row">
+        <ui:inputText label="Quote Id" value="{!v.quoteId}" class="field" />
+        <ui:inputText label="Product Id" value="{!v.productId}" class="field" />
+        <ui:inputText label="Quantity" value="{!v.qty}" class="field" />
+        <ui:button label="Add line" press="{!c.addLine}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <div class="crm-form-row">
+        <ui:inputText label="Discount %" value="{!v.discount}" class="field" />
+        <ui:button label="Apply discount" press="{!c.discount}" disabled="{!v.busy}" class="crm-btn" />
+        <ui:button label="Accept quote" press="{!c.accept}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <p>{!v.message}</p>
+    <c:DataTable columns="Name,Status,Discount,Total,Valid Until" rows="{!v.quotes}" />
+</aura:component>

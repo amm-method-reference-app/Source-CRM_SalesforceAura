@@ -1,0 +1,27 @@
+<aura:component controller="ReportController">
+    <aura:attribute name="fromDate" type="String" default="" />
+    <aura:attribute name="toDate" type="String" default="" />
+    <aura:attribute name="csv" type="String" default="" />
+    <aura:attribute name="topRows" type="Object[]" default="[]" />
+    <aura:attribute name="busy" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <h2>Reports</h2>
+    <p>Generated {!v.message}</p>
+    <h3>Top accounts by health score</h3>
+    <c:DataTable columns="Name,Region,Health" rows="{!v.topRows}" />
+
+    <h3>Pipeline export (CSV)</h3>
+    <div class="crm-form-row">
+        <ui:inputDate label="From (YYYY-MM-DD)" value="{!v.fromDate}" displayFormat="YYYY-MM-DD" class="field" />
+        <ui:inputDate label="To (YYYY-MM-DD)" value="{!v.toDate}" displayFormat="YYYY-MM-DD" class="field" />
+        <ui:button label="Build CSV" press="{!c.buildCsv}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <aura:if isTrue="{!empty(v.csv)}">
+        <p class="crm-empty">No CSV built yet.</p>
+    </aura:if>
+    <aura:if isTrue="{!not(empty(v.csv))}">
+        <textarea class="crm-csv" rows="10" readonly="true" aria-label="Pipeline CSV">{!v.csv}</textarea>
+    </aura:if>
+</aura:component>

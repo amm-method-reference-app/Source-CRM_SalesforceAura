@@ -1,0 +1,4 @@
+<aura:event type="APPLICATION" description="Show a notice banner in the shell">
+    <aura:attribute name="text" type="String" />
+    <aura:attribute name="type" type="String" default="info" />
+</aura:event>

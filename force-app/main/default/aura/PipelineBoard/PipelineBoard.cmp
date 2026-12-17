@@ -1,0 +1,25 @@
+<aura:component controller="OpportunityController">
+    <aura:attribute name="stages" type="Object[]" default="[]" />
+    <aura:attribute name="oppId" type="String" default="" />
+    <aura:attribute name="newStage" type="String" default="Qualification" />
+    <aura:attribute name="busy" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <h2>Pipeline</h2>
+    <p>Stages move one step forward, or straight to Closed Won / Closed Lost. Closed deals cannot be reopened.</p>
+    <c:DataTable columns="Stage,Count,Amount" rows="{!v.stages}" />
+    <h3>Advance an opportunity</h3>
+    <div class="crm-form-row">
+        <ui:inputText label="Opportunity Id" value="{!v.oppId}" class="field" />
+        <ui:inputSelect label="New stage" class="field" value="{!v.newStage}">
+            <ui:inputSelectOption text="Qualification" label="Qualification" />
+            <ui:inputSelectOption text="Proposal" label="Proposal" />
+            <ui:inputSelectOption text="Negotiation" label="Negotiation" />
+            <ui:inputSelectOption text="Closed Won" label="Closed Won" />
+            <ui:inputSelectOption text="Closed Lost" label="Closed Lost" />
+        </ui:inputSelect>
+        <ui:button label="Move stage" press="{!c.advance}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <p>{!v.message}</p>
+</aura:component>

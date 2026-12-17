@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <fullName>Region__c</fullName>
+        <label>Region</label>
+        <length>40</length>
+        <type>Text</type>
+    </fields>
+    <fields>
+        <fullName>Customer_Status__c</fullName>
+        <label>Customer Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Prospect</fullName><default>true</default></value>
+                <value><fullName>Active</fullName><default>false</default></value>
+                <value><fullName>At Risk</fullName><default>false</default></value>
+                <value><fullName>Churned</fullName><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Health_Score__c</fullName>
+        <label>Health Score</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Annual_Revenue_Band__c</fullName>
+        <label>Annual Revenue Band</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Small</fullName><default>true</default></value>
+                <value><fullName>Mid</fullName><default>false</default></value>
+                <value><fullName>Enterprise</fullName><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+</CustomObject>

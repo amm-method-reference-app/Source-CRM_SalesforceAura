@@ -1,0 +1,15 @@
+<aura:component>
+    <aura:attribute name="columns" type="String" default="" />
+    <aura:attribute name="rows" type="Object[]" default="[]" />
+    <aura:attribute name="linkField" type="String" default="Id" />
+    <aura:attribute name="linkView" type="String" default="" />
+
+    <aura:handler name="change" value="{!v.rows}" action="{!c.render}" />
+    <aura:handler name="init" value="{!this}" action="{!c.render}" />
+
+    <p class="crm-empty" aura:id="empty">No rows to display.</p>
+    <table class="crm-table" aura:id="table">
+        <thead aura:id="head"></thead>
+        <tbody aura:id="body"></tbody>
+    </table>
+</aura:component>

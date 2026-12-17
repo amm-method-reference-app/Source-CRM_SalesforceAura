@@ -1,0 +1,32 @@
+<aura:component controller="AdminController">
+    <aura:attribute name="settings" type="Object[]" default="[]" />
+    <aura:attribute name="auditRows" type="Object[]" default="[]" />
+    <aura:attribute name="settingKey" type="String" default="" />
+    <aura:attribute name="settingValue" type="String" default="" />
+    <aura:attribute name="auditAction" type="String" default="" />
+    <aura:attribute name="busy" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <h2>Administration</h2>
+    <p>{!v.message}</p>
+
+    <h3>Settings</h3>
+    <c:DataTable columns="Name,Value" rows="{!v.settings}" />
+    <div class="crm-form-row">
+        <ui:inputText label="Setting name" value="{!v.settingKey}" class="field" />
+        <ui:inputText label="Value" value="{!v.settingValue}" class="field" />
+        <ui:button label="Save setting" press="{!c.saveSetting}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+
+    <h3>Jobs</h3>
+    <ui:button label="Run stale-opportunity job" press="{!c.runStale}" disabled="{!v.busy}" class="crm-btn" />
+    <ui:button label="Run quote-expiry job" press="{!c.runExpiry}" disabled="{!v.busy}" class="crm-btn" />
+
+    <h3>Audit log</h3>
+    <div class="crm-form-row">
+        <ui:inputText label="Action contains" value="{!v.auditAction}" class="field" />
+        <ui:button label="Search audit" press="{!c.searchAudit}" disabled="{!v.busy}" class="crm-btn" />
+    </div>
+    <c:DataTable columns="Action,Object,Outcome,Detail" rows="{!v.auditRows}" />
+</aura:component>

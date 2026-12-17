@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Source-CRM_SalesforceAura2015 - Token usage and time</title>
+<style>
+  body { margin: 0; background: #eceef1; font-family: Arial, Helvetica, sans-serif; color: #222; }
+  header { background: #4a5a2a; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+  main { max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+  section { background: #fff; border-radius: 4px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  h2 { font-size: 17px; margin: 0 0 10px; color: #4a5a2a; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e6ea; vertical-align: top; }
+  th { background: #f4f6f8; }
+  .cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .card { flex: 1 1 150px; background: #f6f8f1; border-left: 4px solid #4a5a2a; padding: 10px 12px; }
+  .card .v { font-size: 18px; font-weight: bold; }
+  .card .l { font-size: 12px; color: #555; }
+  .na { font-weight: bold; color: #a33; }
+  .note { font-size: 12px; color: #555; margin-top: 8px; }
+  code { background: #f1f3f5; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+  ul { margin: 6px 0 0 18px; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Token usage and time</h1>
+  <p>Source-CRM_SalesforceAura2015. Snapshot taken 2026-12-16 09:22 UTC. Most figures are <span class="na">unavailable</span>; see the scope notes.</p>
+</header>
+<main>
+
+<section>
+  <h2>Summary cards</h2>
+  <div class="cards">
+    <div class="card"><div class="v">148,313</div><div class="l">Tokens in this session's context window at snapshot (not cumulative usage)</div></div>
+    <div class="card"><div class="v">15%</div><div class="l">Of a 1,000,000-token context window</div></div>
+    <div class="card"><div class="v"><span class="na">Unavailable</span></div><div class="l">Total input/output tokens over the session</div></div>
+    <div class="card"><div class="v"><span class="na">Unavailable</span></div><div class="l">Active time and wall-clock duration</div></div>
+  </div>
+  <p class="note">Only one context snapshot was available. It is not a usage total, so no cumulative figure is shown.</p>
+</section>
+
+<section>
+  <h2>Tokens by type</h2>
+  <table>
+    <tr><th>Category at snapshot</th><th>Tokens</th><th>Share of context</th></tr>
+    <tr><td>Messages</td><td>111,987</td><td>11%</td></tr>
+    <tr><td>System tools</td><td>14,083</td><td>1%</td></tr>
+    <tr><td>System prompt</td><td>9,451</td><td>1%</td></tr>
+    <tr><td>MCP tools</td><td>8,984</td><td>1%</td></tr>
+    <tr><td>Skills</td><td>3,808</td><td>0%</td></tr>
+  </table>
+  <p class="note">Input/output split and cache figures: <span class="na">unavailable</span>. Source: the session usage record (context category report), read 2026-12-16 09:22 UTC.</p>
+</section>
+
+<section>
+  <h2>By model</h2>
+  <p><span class="na">Unavailable.</span> No per-model usage record was available to the assistant, so no split is shown.</p>
+</section>
+
+<section>
+  <h2>By phase</h2>
+  <p><span class="na">Unavailable.</span> No phase-tagged usage or timestamps were available. Work phases (research, build, static checks, documentation) are described in the README and STATUS, not measured here.</p>
+</section>
+
+<section>
+  <h2>Timeline</h2>
+  <p><span class="na">Unavailable.</span> No recorded message timestamps were available to the assistant. Only the snapshot time is known: 2026-12-16 09:22 UTC. The user's local time is not known.</p>
+</section>
+
+<section>
+  <h2>What this does not show</h2>
+  <ul>
+    <li>Cumulative tokens, cost, or request counts for this session or project.</li>
+    <li>Active time or wall-clock duration; no message gap data was available.</li>
+    <li>Usage for other sessions or the build machine's other tools.</li>
+    <li>Cost estimates: none are given because none are recorded.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How these numbers were produced</h2>
+  <p>The only figures are from a single <code>get_usage</code> call on this session (context window report). The plan limits reported as not applicable because inference runs through an organization gateway. No script was run for token totals, because no transcript or usage export was accessible. Re-run this page with an exported usage record to add totals.</p>
+  <p class="note">Related: <a href="project-summary.html">project summary</a>, <a href="STATUS.md">status</a>.</p>
+</section>
+
+</main>
+</body>
+</html>
